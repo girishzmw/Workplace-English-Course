@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 52: Cross-Cultural Communication | A1 · Unit 6 · Classwork</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ESL LESSON SHELL TEMPLATE v3.0
+   Brand: Navy/Gold — Georgia headings, Lato body
+   All colours as CSS variables — never hardcode inline
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Brand colours */
+  --navy:        #1B2D4F;
+  --gold:        #C9972C;
+  --gold-light:  #D4AC45;
+  --gold-bg:     #FDF6E3;
+  --slate:       #4A5568;
+  --grey-blue:   #6B7A8D;
+  --off-white:   #F7F9FC;
+  --light-grey:  #F0F4F8;
+  --border-grey: #D9E2EC;
+  --steel:       #B8C6D6;
+  --white:       #FFFFFF;
+  /* Semantic */
+  --green:       #1A6B4A;
+  --green-bg:    #E8F5EE;
+  --red:         #B91C1C;
+  --red-bg:      #FEE2E2;
+  --sky:         #2E86AB;
+  /* Typography */
+  --font-heading: Georgia, 'Times New Roman', serif;
+  --font-body:    'Lato', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--off-white);
+  color: var(--slate);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* SITE HEADER */
+.site-header { background: var(--navy); border-bottom: 2px solid var(--gold); }
+.site-header-inner {
+  max-width: 900px; margin: 0 auto;
+  padding: 12px 32px;
+  display: flex; align-items: center; justify-content: center;
+}
+.site-header-brand {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-style: italic;
+  color: var(--white);
+  letter-spacing: 0.02em;
+  opacity: 0.95;
+}
+
+/* HERO */
+.hero { background: var(--navy); position: relative; overflow: hidden; }
+.hero::before { content:''; position:absolute; top:-60px; right:-60px; width:320px; height:320px; border-radius:50%; background:rgba(44,130,173,0.14); }
+.hero::after  { content:''; position:absolute; bottom:-40px; left:40px; width:200px; height:200px; border-radius:50%; background:rgba(201,151,44,0.10); }
+.hero-inner { max-width:900px; margin:0 auto; padding:48px 32px 40px; position:relative; z-index:1; }
+.hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(201,151,44,0.15); border:1px solid rgba(201,151,44,0.4); border-radius:20px; padding:5px 14px; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:18px; }
+.hero-title { font-family:var(--font-heading); font-size:clamp(26px,5vw,40px); color:var(--white); line-height:1.15; margin-bottom:6px; }
+.hero-sub { font-size:14px; color:rgba(255,255,255,0.5); margin-bottom:28px; font-weight:300; }
+
+/* OPTION A — Outcomes grid: use for Pre-Learning files */
+.hero-outcomes { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.10); border-radius:10px; padding:18px 22px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+@media(max-width:600px){ .hero-outcomes{ grid-template-columns:1fr; } }
+.outcome-item { font-size:13px; color:var(--white); font-weight:400; }
+.outcome-item::before { content:'✓ '; color:var(--gold); font-weight:700; }
+.outcome-note { font-size:11px; color:rgba(255,255,255,0.4); font-style:italic; padding-left:14px; margin-top:2px; }
+
+/* OPTION B — Pills: use for Classwork / Homework files */
+.hero-pills { display:flex; gap:10px; flex-wrap:wrap; }
+.pill { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:20px; padding:5px 14px; font-size:12px; color:rgba(255,255,255,0.7); }
+.pill.accent { background:rgba(201,151,44,0.2); border-color:rgba(201,151,44,0.4); color:var(--gold); }
+
+.progress-wrap { background:rgba(255,255,255,0.08); height:3px; }
+.progress-fill { height:100%; background:linear-gradient(90deg,var(--sky),var(--gold)); transition:width 0.4s ease; }
+
+/* STEP NAVIGATION */
+.step-nav { background:var(--white); border-bottom:1px solid var(--border-grey); position:sticky; top:0; z-index:100; box-shadow:0 2px 10px rgba(0,0,0,0.05); }
+.step-nav-inner { max-width:900px; margin:0 auto; padding:0 32px; display:flex; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.step-btn { padding:13px 16px; border:none; background:none; border-bottom:3px solid transparent; font-family:var(--font-body); font-size:12px; font-weight:500; color:var(--grey-blue); cursor:pointer; white-space:nowrap; transition:all 0.15s; }
+.step-btn:hover { color:var(--sky); }
+.step-btn.active { border-bottom-color:var(--gold); color:var(--navy); font-weight:700; }
+
+/* MAIN */
+.main { max-width:900px; margin:0 auto; padding:36px 32px 80px; }
+@media(max-width:600px){ .main{ padding:20px 16px 60px; } }
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+.sc { animation:fadeUp 0.28s ease; }
+
+/* SECTION BADGE — full-width navy bar */
+.sec-badge { display:grid; grid-template-columns:52px 1fr auto; background:var(--navy); border-radius:8px; overflow:hidden; margin-bottom:24px; }
+.sec-badge-num { display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.07); font-family:var(--font-heading); font-size:22px; color:var(--gold); padding:16px; }
+.sec-badge-title { display:flex; align-items:center; padding:16px 20px; font-family:var(--font-heading); font-size:17px; color:var(--white); }
+.sec-badge-time { display:flex; align-items:center; padding:16px 20px; font-size:12px; color:rgba(255,255,255,0.45); font-style:italic; white-space:nowrap; }
+
+/* GOLD RULE — use once per section, below sec-badge */
+.gold-rule { height:2px; background:linear-gradient(90deg,var(--gold),var(--gold-light),transparent); border:none; margin:0 0 24px; }
+
+/* INFO BOX — off-white, gold top+bottom border, navy left bar */
+.info-box { background:var(--off-white); border-top:2px solid var(--gold); border-bottom:2px solid var(--gold); border-left:4px solid var(--navy); border-right:1px solid var(--light-grey); padding:14px 18px; margin-bottom:20px; font-size:14px; line-height:1.7; color:var(--slate); }
+
+/* TIP BOX — off-white, gold left border */
+.tip-box { background:var(--off-white); border-left:4px solid var(--gold); padding:12px 16px; margin-bottom:20px; font-size:14px; line-height:1.7; color:var(--slate); }
+.tip-label { font-weight:700; color:var(--navy); margin-bottom:4px; font-size:13px; }
+
+/* BILINGUAL NOTE */
+.es-note { background:var(--gold-bg); border-left:3px solid var(--gold); border-radius:0 6px 6px 0; padding:10px 16px; font-size:13px; color:#7A5500; font-style:italic; margin-bottom:18px; line-height:1.6; }
+
+/* VOCAB TABLE */
+.vocab-table-wrap { background:var(--white); border:1px solid var(--border-grey); border-radius:10px; overflow:hidden; margin-bottom:20px; box-shadow:0 2px 10px rgba(0,0,0,0.04); }
+.vocab-table-head { display:grid; grid-template-columns:1fr 1fr; background:var(--navy); padding:12px 20px; }
+.vocab-table-head span { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:700; }
+.vocab-row { display:grid; grid-template-columns:1fr 1fr; padding:11px 20px; border-bottom:1px solid var(--light-grey); transition:background 0.12s; }
+.vocab-row:last-child { border-bottom:none; }
+.vocab-row:hover { background:var(--light-grey); }
+.vocab-en { font-size:14px; font-weight:700; color:var(--navy); }
+.vocab-es { font-size:14px; color:var(--grey-blue); }
+
+/* DATA TABLE (grammar, schedules etc) */
+.data-table-wrap { background:var(--white); border:1px solid var(--border-grey); border-radius:10px; overflow:hidden; margin-bottom:20px; box-shadow:0 2px 10px rgba(0,0,0,0.04); }
+.data-table-head { display:grid; background:var(--navy); padding:12px 20px; gap:8px; }
+.data-table-head span { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:700; }
+.data-table-row { display:grid; padding:11px 20px; border-bottom:1px solid var(--light-grey); gap:8px; align-items:center; transition:background 0.12s; }
+.data-table-row:last-child { border-bottom:none; }
+.data-table-row:hover { background:var(--light-grey); }
+
+/* PATTERN BOX */
+.pattern-box { background:var(--white); border:1px solid var(--border-grey); border-radius:10px; overflow:hidden; margin-bottom:20px; }
+.pattern-box-head { background:var(--sky); padding:11px 20px; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--white); font-weight:700; }
+.pattern-row { display:grid; grid-template-columns:1fr 1fr; padding:11px 20px; border-bottom:1px solid var(--light-grey); gap:10px; }
+.pattern-row:last-child { border-bottom:none; }
+.pattern-en { font-size:14px; font-weight:500; color:var(--navy); }
+.pattern-es { font-size:13px; color:var(--grey-blue); font-style:italic; }
+
+/* EXAMPLES */
+.examples-wrap { margin-bottom:24px; }
+.examples-label { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:10px; }
+.example-item { display:flex; align-items:baseline; gap:10px; padding:8px 0; border-bottom:1px dashed var(--border-grey); font-size:14px; flex-wrap:wrap; }
+.example-item:last-child { border-bottom:none; }
+.example-en { font-weight:500; color:var(--navy); font-style:italic; }
+.example-arrow { color:var(--steel); }
+.example-es { color:var(--grey-blue); font-size:13px; }
+
+/* DIAGRAM / CHART CONTAINER */
+.diagram-wrap { background:var(--light-grey); border:1px solid var(--border-grey); border-radius:10px; padding:20px; margin-bottom:20px; }
+.diagram-wrap svg { width:100%; display:block; }
+
+/* SENTENCE BUILDER — column-and-pipe layout */
+.builder-wrap { background:var(--navy); border-radius:10px; padding:22px; margin-bottom:22px; }
+.builder-label { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:18px; }
+.builder-ex { background:rgba(255,255,255,0.05); border-radius:7px; padding:9px 14px; font-size:13px; color:rgba(255,255,255,0.7); font-style:italic; margin-bottom:5px; }
+.builder-ex strong { color:var(--gold); font-style:normal; }
+
+/* MODEL CARD */
+.model-card { background:var(--white); border:1px solid var(--border-grey); border-radius:12px; overflow:hidden; margin-bottom:24px; box-shadow:0 4px 16px rgba(0,0,0,0.07); }
+.model-card-head { background:linear-gradient(135deg,var(--sky) 0%,var(--navy) 100%); padding:18px 22px; display:flex; align-items:center; gap:14px; }
+.model-avatar { width:50px; height:50px; background:rgba(255,255,255,0.14); border-radius:50%; border:2px solid rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+.model-name { font-size:16px; font-weight:700; color:var(--white); font-family:var(--font-heading); }
+.model-role { font-size:12px; color:rgba(255,255,255,0.55); margin-top:2px; }
+.model-body { padding:22px; }
+.model-quote { font-family:var(--font-heading); font-size:16px; color:var(--navy); line-height:1.7; font-style:italic; margin-bottom:18px; padding:14px 18px; background:var(--off-white); border-left:4px solid var(--gold); }
+.model-line { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center; padding:7px 10px; border-radius:6px; font-size:13px; }
+.model-line:nth-child(odd) { background:var(--light-grey); }
+.model-en { font-weight:500; color:var(--navy); }
+.model-div { color:var(--steel); }
+.model-es { color:var(--grey-blue); font-style:italic; }
+
+/* MISTAKE BOX */
+.mistake-wrap { background:var(--white); border:1px solid var(--border-grey); border-radius:10px; padding:18px; margin-bottom:22px; }
+.mistake-label { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#92400E; font-weight:700; margin-bottom:12px; }
+.mistake-wrong { display:flex; align-items:center; gap:10px; padding:9px 13px; background:var(--red-bg); border-radius:7px; font-size:14px; color:var(--red); margin-bottom:7px; font-style:italic; }
+.mistake-right { display:flex; align-items:center; gap:10px; padding:9px 13px; background:var(--green-bg); border-radius:7px; font-size:14px; color:var(--green); font-style:italic; }
+
+/* EXERCISE BOX */
+.ex-box { background:var(--light-grey); border:1px solid var(--border-grey); border-radius:10px; padding:18px; margin-bottom:14px; }
+.ex-label { font-size:11px; letter-spacing:2px; text-transform:uppercase; font-variant:small-caps; color:var(--gold); font-weight:700; margin-bottom:8px; }
+
+/* QUIZ: QUESTION CARDS */
+.q-card { background:var(--white); border:1px solid var(--border-grey); border-radius:12px; padding:22px; margin-bottom:14px; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+.q-top { display:flex; gap:12px; align-items:flex-start; margin-bottom:14px; }
+.q-num { background:var(--navy); color:var(--gold); border-radius:5px; padding:3px 10px; font-size:11px; font-weight:700; white-space:nowrap; flex-shrink:0; margin-top:2px; }
+.q-text { font-size:15px; font-weight:500; color:var(--navy); line-height:1.5; }
+.q-hint { font-size:12px; color:var(--sky); margin-top:4px; font-style:italic; }
+.q-options { display:flex; flex-direction:column; gap:8px; }
+.q-opt { padding:10px 15px; border:1.5px solid var(--border-grey); border-radius:7px; background:var(--off-white); font-size:14px; color:var(--navy); cursor:pointer; transition:all 0.12s; text-align:left; font-family:var(--font-body); display:flex; align-items:center; gap:10px; }
+.q-opt:hover:not(:disabled) { border-color:var(--sky); background:#EEF6FB; }
+.q-opt.selected { border-color:var(--sky); background:#EEF6FB; }
+.q-opt.correct { border-color:var(--green); background:var(--green-bg); color:var(--green); font-weight:500; }
+.q-opt.wrong   { border-color:var(--red);   background:var(--red-bg);   color:var(--red); }
+.q-opt:disabled { cursor:default; }
+.opt-letter { width:22px; height:22px; border-radius:50%; background:var(--border-grey); font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:all 0.12s; }
+.q-opt.correct .opt-letter { background:var(--green); color:white; }
+.q-opt.wrong   .opt-letter { background:var(--red);   color:white; }
+.q-opt.selected .opt-letter { background:var(--sky);  color:white; }
+.q-feedback { margin-top:10px; padding:9px 13px; border-radius:7px; font-size:13px; line-height:1.5; }
+.q-feedback.correct { background:var(--green-bg); color:var(--green); }
+.q-feedback.wrong   { background:var(--red-bg);   color:var(--red); }
+
+/* QUIZ: INPUT QUESTIONS */
+.q-input-row { display:flex; gap:10px; }
+.q-input { flex:1; padding:10px 14px; border:1.5px solid var(--border-grey); border-radius:7px; font-family:var(--font-body); font-size:14px; background:var(--off-white); outline:none; color:var(--navy); transition:border-color 0.12s; }
+.q-input:focus { border-color:var(--sky); }
+.q-input.correct { border-color:var(--green); background:var(--green-bg); color:var(--green); }
+.q-input.wrong   { border-color:var(--red);   background:var(--red-bg); }
+
+/* FILL IN THE BLANKS */
+.blank-list { display:flex; flex-direction:column; gap:10px; }
+.blank-item { display:flex; gap:10px; align-items:center; padding:11px 15px; background:var(--white); border:1px solid var(--border-grey); border-radius:7px; }
+.blank-num { font-size:12px; font-weight:700; color:var(--gold); min-width:22px; }
+.blank-sentence { font-size:14px; flex:1; line-height:1.6; }
+.blank-input { border:none; border-bottom:2px solid var(--border-grey); background:transparent; font-family:var(--font-body); font-size:14px; color:var(--navy); width:80px; text-align:center; outline:none; padding:2px 4px; transition:border-color 0.12s; }
+.blank-input:focus { border-bottom-color:var(--sky); }
+.blank-input.correct { border-bottom-color:var(--green); color:var(--green); }
+.blank-input.wrong   { border-bottom-color:var(--red);   color:var(--red); }
+
+/* WORD BANK */
+.word-bank { background:var(--gold-bg); border:1px solid rgba(201,151,44,0.3); border-radius:7px; padding:13px 18px; margin-bottom:20px; }
+.word-bank-label { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#7A5500; font-weight:700; margin-bottom:7px; }
+.word-bank-words { font-size:14px; color:var(--slate); font-style:italic; line-height:1.8; }
+
+/* MATCH EXERCISE */
+.match-grid { display:grid; grid-template-columns:1fr 50px 1fr; gap:0; margin-bottom:20px; }
+.match-header { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--sky); font-weight:700; padding:10px 0; }
+.match-col { display:flex; flex-direction:column; gap:7px; }
+.match-item { background:var(--white); border:1.5px solid var(--border-grey); border-radius:7px; padding:11px 14px; font-size:14px; min-height:46px; display:flex; align-items:center; }
+.match-item.left  { cursor:pointer; transition:all 0.12s; }
+.match-item.left:hover    { border-color:var(--sky); }
+.match-item.left.selected { border-color:var(--sky); background:var(--light-grey); }
+.match-item.left.matched  { border-color:var(--green); background:var(--green-bg); color:var(--green); }
+.match-item.right { cursor:pointer; transition:all 0.12s; }
+.match-item.right:hover   { border-color:var(--sky); }
+.match-item.right.matched { border-color:var(--green); background:var(--green-bg); color:var(--green); }
+.match-arrow-col { display:flex; flex-direction:column; gap:7px; align-items:center; justify-content:flex-start; padding-top:42px; }
+.match-arrow { height:46px; display:flex; align-items:center; font-size:18px; color:var(--border-grey); }
+.match-arrow.matched { color:var(--green); }
+
+/* QUIZ SCORE */
+.score-bar { background:var(--white); border:1px solid var(--border-grey); border-radius:10px; padding:14px 18px; margin-bottom:20px; display:flex; align-items:center; gap:14px; }
+.score-label { font-size:12px; color:var(--grey-blue); font-weight:700; white-space:nowrap; }
+.score-track { flex:1; height:7px; background:var(--light-grey); border-radius:4px; overflow:hidden; }
+.score-fill  { height:100%; background:linear-gradient(90deg,var(--sky),var(--green)); border-radius:4px; transition:width 0.5s ease; }
+.score-count { font-size:14px; font-weight:700; color:var(--navy); white-space:nowrap; min-width:48px; text-align:right; }
+.quiz-result { background:var(--navy); border-radius:12px; padding:30px; text-align:center; margin-top:22px; }
+.result-score { font-family:var(--font-heading); font-size:52px; color:var(--gold); margin-bottom:8px; }
+.result-label { font-size:18px; color:var(--white); margin-bottom:6px; }
+.result-msg   { font-size:14px; color:rgba(255,255,255,0.5); font-style:italic; }
+.quiz-intro { background:var(--navy); border-radius:12px; padding:22px; margin-bottom:22px; display:flex; align-items:center; gap:18px; }
+.quiz-intro-icon { font-size:34px; flex-shrink:0; }
+.quiz-intro h3 { font-family:var(--font-heading); font-size:21px; color:var(--white); margin-bottom:4px; }
+.quiz-intro p  { font-size:13px; color:rgba(255,255,255,0.5); font-style:italic; }
+
+/* PROFILE CARDS */
+.profile-card { background:var(--white); border:1px solid var(--border-grey); border-radius:12px; overflow:hidden; margin-bottom:18px; box-shadow:0 2px 10px rgba(0,0,0,0.05); }
+.profile-card-head { background:var(--navy); padding:16px 20px; display:flex; gap:14px; align-items:center; }
+.profile-emoji { font-size:30px; }
+.profile-name  { font-size:16px; font-weight:700; color:var(--white); font-family:var(--font-heading); }
+.profile-role  { font-size:12px; color:rgba(255,255,255,0.5); margin-top:2px; }
+.profile-body  { padding:18px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media(max-width:560px){ .profile-body{ grid-template-columns:1fr; } }
+
+/* WRITING */
+.writing-area { width:100%; min-height:150px; padding:14px; border:1.5px solid var(--border-grey); border-radius:7px; font-family:var(--font-body); font-size:15px; line-height:1.8; background:var(--white); resize:vertical; outline:none; color:var(--navy); transition:border-color 0.12s; }
+.writing-area:focus { border-color:var(--gold); }
+.word-count { font-size:12px; color:var(--grey-blue); text-align:right; margin-top:5px; }
+
+/* BUTTONS */
+.btn { padding:9px 20px; border:none; border-radius:6px; font-family:var(--font-body); font-size:12px; font-weight:700; cursor:pointer; letter-spacing:0.5px; transition:all 0.15s; }
+.btn-primary { background:var(--navy); color:var(--white); }
+.btn-primary:hover { background:var(--sky); }
+.btn-gold { background:var(--gold); color:var(--navy); }
+.btn-gold:hover { background:var(--gold-light); }
+.btn-ghost { background:var(--white); color:var(--navy); border:1.5px solid var(--border-grey); }
+.btn-ghost:hover { border-color:var(--sky); color:var(--sky); }
+.check-btn { padding:10px 18px; background:var(--navy); color:var(--white); border:none; border-radius:6px; font-family:var(--font-body); font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; cursor:pointer; transition:background 0.15s; white-space:nowrap; }
+.check-btn:hover { background:var(--sky); }
+.check-btn:disabled { opacity:0.4; cursor:default; }
+
+/* NAV FOOTER */
+.nav-footer { display:flex; justify-content:space-between; align-items:center; margin-top:40px; padding-top:22px; border-top:1px solid var(--border-grey); gap:12px; }
+.nav-btn { padding:11px 24px; border-radius:7px; font-family:var(--font-body); font-size:13px; font-weight:600; cursor:pointer; border:none; transition:all 0.18s; }
+.nav-prev { background:var(--white); color:var(--navy); border:1.5px solid var(--border-grey); }
+.nav-prev:hover:not(:disabled) { border-color:var(--gold); color:var(--navy); }
+.nav-prev:disabled { opacity:0.35; cursor:default; }
+.nav-next { background:var(--navy); color:var(--white); }
+.nav-next:hover:not(:disabled) { background:var(--gold); color:var(--navy); }
+.nav-next:disabled { background:var(--border-grey); cursor:default; }
+.nav-center { font-size:12px; color:var(--grey-blue); }
+
+/* UTILITIES */
+.divider { height:1px; background:var(--border-grey); margin:26px 0; }
+.sec-intro { font-size:15px; color:var(--slate); margin-bottom:18px; line-height:1.7; }
+.feedback { padding:9px 13px; border-radius:7px; font-size:13px; display:none; }
+.feedback.show { display:block; }
+.feedback.ok  { background:var(--green-bg); color:var(--green); }
+.feedback.err { background:var(--red-bg);   color:var(--red); }
+.h-serif { font-family:var(--font-heading); font-size:20px; color:var(--navy); margin-bottom:10px; }
+
+/* SITE FOOTER */
+.site-footer { background: var(--navy); border-top: 1px solid rgba(201,151,44,0.3); margin-top: 60px; }
+.site-footer-inner { max-width: 900px; margin: 0 auto; padding: 20px 32px; display: flex; flex-direction: column; gap: 6px; }
+.site-footer-credit { font-family: var(--font-body); font-size: 12px; color: rgba(255,255,255,0.75); }
+.site-footer-credit strong { color: var(--gold); font-weight: 700; }
+.site-footer-credit a { color: var(--gold-light); text-decoration: none; }
+.site-footer-credit a:hover { text-decoration: underline; }
+.site-footer-legal { font-family: var(--font-body); font-size: 10px; color: rgba(255,255,255,0.35); line-height: 1.7; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px; margin-top: 4px; }
+
+/* ── LESSON-SPECIFIC ADDITIONS (A1-L52) ───────────────── */
+.sub-heading { font-size:16px; font-weight:700; color:var(--navy); margin:4px 0 12px; }
+.part-heading { font-family:var(--font-heading); font-size:19px; color:var(--navy); margin:30px 0 14px; padding-bottom:6px; border-bottom:2px solid var(--gold); }
+.cq-sub { font-size:13px; color:var(--grey-blue); margin-bottom:16px; font-style:italic; }
+
+/* Tap-to-reveal */
+.tap-row { background:var(--white); border:1px solid var(--border-grey); border-radius:8px; padding:13px 16px; margin-bottom:10px; cursor:pointer; transition:border-color 0.12s; }
+.tap-row:hover { border-color:var(--sky); }
+.tap-row-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.tap-q { font-size:14px; color:var(--navy); font-weight:500; line-height:1.5; }
+.tap-q .wrong-txt { color:var(--red); font-style:italic; }
+.tap-hint-label { font-size:11px; color:var(--grey-blue); white-space:nowrap; letter-spacing:0.5px; }
+.tap-answer { display:none; padding-top:8px; margin-top:8px; border-top:1px dashed var(--border-grey); font-size:14px; color:var(--green); font-weight:700; line-height:1.6; }
+.tap-answer.show { display:block; }
+.tap-note { font-size:13px; color:var(--grey-blue); font-weight:400; font-style:italic; margin-top:4px; }
+
+/* Rule cards */
+.formula { padding:12px 20px; font-weight:700; color:var(--navy); background:var(--off-white); border-bottom:1px solid var(--light-grey); font-size:14px; }
+.sa-wrap { padding:12px 20px; background:var(--off-white); border-top:1px solid var(--border-grey); }
+.sa-label { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:8px; }
+.sa-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.sa-yes { color:var(--green); font-size:14px; font-weight:700; }
+.sa-no { color:var(--red); font-size:14px; font-weight:700; }
+
+/* Notice dialogue */
+.dlg-line { padding:8px 12px; border-radius:6px; font-size:14px; color:var(--navy); line-height:1.6; }
+.dlg-line:nth-child(odd) { background:var(--light-grey); }
+.dlg-who { font-weight:700; color:var(--gold); margin-right:6px; }
+.dlg-line b { color:var(--sky); }
+
+/* Q&A model list */
+.qa-item { padding:10px 0; border-bottom:1px dashed var(--border-grey); }
+.qa-item:last-child { border-bottom:none; }
+.qa-q { font-size:14px; font-weight:700; color:var(--navy); }
+.qa-a { font-size:14px; color:var(--green); margin-top:2px; }
+.qa-es { font-size:12px; color:var(--grey-blue); font-style:italic; margin-top:2px; }
+
+/* Welcome step list */
+.step-list { list-style:none; margin-bottom:20px; }
+.step-list li { padding:9px 0; border-bottom:1px dashed var(--border-grey); font-size:14px; color:var(--navy); display:flex; gap:10px; flex-wrap:wrap; }
+.step-list li:last-child { border-bottom:none; }
+.step-list .sl-num { color:var(--gold); font-weight:700; min-width:20px; }
+.step-list .sl-es { color:var(--grey-blue); font-size:13px; font-style:italic; }
+
+/* Spanish Bridge */
+.bridge-table-wrap { background:var(--navy); border-radius:10px; overflow:hidden; margin-bottom:18px; }
+.bridge-table-head { display:grid; grid-template-columns:1fr 1fr; padding:12px 20px; background:rgba(255,255,255,0.08); }
+.bridge-table-head span { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:700; }
+.bridge-row { display:grid; grid-template-columns:1fr 1fr; padding:11px 20px; border-bottom:1px solid rgba(255,255,255,0.08); }
+.bridge-row:last-child { border-bottom:none; }
+.bridge-en { font-size:14px; font-weight:700; color:var(--white); }
+.bridge-en b { color:var(--gold); }
+.bridge-es { font-size:14px; color:var(--gold-light); font-style:italic; }
+
+/* Audio box */
+.audio-box { background:var(--navy); border-radius:12px; padding:22px; margin-bottom:20px; }
+.audio-box-head { display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+.audio-box-icon { font-size:28px; flex-shrink:0; }
+.audio-box-title { font-family:var(--font-heading); font-size:17px; color:var(--white); margin-bottom:2px; }
+.audio-box-sub { font-size:12px; color:rgba(255,255,255,0.45); font-style:italic; }
+.audio-player { width:100%; height:40px; border-radius:6px; outline:none; accent-color:var(--gold); }
+.speed-row { display:flex; align-items:center; gap:8px; margin-top:12px; flex-wrap:wrap; }
+.speed-label { font-size:11px; color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase; }
+.speed-btn { padding:4px 10px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:4px; color:rgba(255,255,255,0.6); font-family:var(--font-body); font-size:12px; cursor:pointer; transition:all 0.12s; }
+.speed-btn:hover { background:rgba(255,255,255,0.15); }
+.speed-btn.active { background:var(--gold); border-color:var(--gold); color:var(--navy); font-weight:700; }
+.transcript-toggle { margin-top:14px; display:inline-flex; align-items:center; gap:6px; background:transparent; border:1px solid rgba(255,255,255,0.2); border-radius:5px; padding:6px 12px; color:rgba(255,255,255,0.55); font-family:var(--font-body); font-size:12px; cursor:pointer; transition:all 0.15s; }
+.transcript-toggle:hover { border-color:var(--gold); color:var(--gold); }
+.transcript-box { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:18px; margin-top:12px; font-size:13px; color:rgba(255,255,255,0.7); line-height:1.9; font-style:italic; }
+.transcript-box p { margin-bottom:10px; }
+.transcript-box p:last-child { margin-bottom:0; }
+@media(max-width:600px){ .sa-grid, .bridge-row, .bridge-table-head, .pattern-row { grid-template-columns:1fr; } }
+
+/* Classwork additions */
+.teacher-box { background:var(--white); border:1.5px dashed var(--steel); border-radius:8px; padding:14px 18px; margin-top:22px; margin-bottom:6px; font-size:13px; line-height:1.7; color:var(--grey-blue); }
+.teacher-box-label { font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--navy); font-weight:700; margin-bottom:6px; }
+.card-num { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:var(--navy); color:var(--gold); font-size:11px; font-weight:700; margin-right:10px; }
+.passage-card { background:var(--white); border:1px solid var(--border-grey); border-radius:12px; overflow:hidden; margin-bottom:18px; box-shadow:0 2px 10px rgba(0,0,0,0.04); }
+.passage-head { display:flex; align-items:center; gap:12px; background:var(--navy); padding:12px 18px; }
+.passage-num { background:var(--gold); color:var(--navy); border-radius:5px; padding:2px 9px; font-size:12px; font-weight:700; }
+.passage-title { font-family:var(--font-heading); font-size:16px; color:var(--white); flex:1; }
+.passage-flag { font-size:18px; }
+.passage-text { padding:16px 20px; font-size:15px; line-height:1.85; color:var(--slate); border-left:4px solid var(--gold); margin:16px 18px 6px; background:var(--off-white); }
+.passage-qs { padding:8px 18px 12px; }
+.plan-row { display:flex; gap:10px; align-items:center; margin-bottom:10px; }
+.message-card { background:var(--white); border:1px solid var(--border-grey); border-radius:12px; overflow:hidden; margin-bottom:12px; }
+.message-head { background:var(--sky); color:var(--white); padding:10px 18px; font-size:13px; font-weight:700; }
+.message-body { padding:16px 20px; font-size:15px; line-height:2.1; color:var(--navy); }
+.message-body p { margin-bottom:4px; }
+.message-body .blank-input { width:72px; }
+</style>
+</head>
+<body>
+
+<!-- PERMANENT SITE HEADER — do not edit per lesson -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="site-header-brand">Corporate English: From Foundations to Fluency</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">A1 · Unit 6 · Classwork</div>
+    <h1 class="hero-title">Lesson 52: Cross-Cultural Communication</h1>
+    <p class="hero-sub">Questions and responses · Reading Day · 60 min</p>
+    <div class="hero-pills">
+      <span class="pill accent">📖 Reading focus</span>
+      <span class="pill accent">✍️ Guided writing</span>
+      <span class="pill">4 activities</span>
+      <span class="pill">60 min</span>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progressBar" style="width:0%"></div>
+  </div>
+</div>
+
+<!-- STEP NAV — built automatically from STEPS array -->
+<div class="step-nav">
+  <div class="step-nav-inner" id="stepNav"></div>
+</div>
+
+<!-- MAIN CONTENT — rendered by JS -->
+<div class="main" id="mainContent"></div>
+
+
+<!-- ↓↓↓  LESSON CONTENT START  ↓↓↓ -->
+<script>
+
+// ── STATE ─────────────────────────────────────────────────
+let currentStep = 0;
+let STEPS = []; // populated at the bottom, after all renderers are defined
+
+// ── NAVIGATION ENGINE (do not edit) ──────────────────────
+function getProgress(i) {
+  return STEPS.length === 1 ? 100 : Math.round(((i + 1) / STEPS.length) * 100);
+}
+function goTo(i) { currentStep = i; render(); window.scrollTo(0,0); }
+function navFooter() {
+  const isFirst = currentStep === 0;
+  const isLast  = currentStep === STEPS.length - 1;
+  const prevLabel = isFirst ? '← Previous' : '← ' + STEPS[currentStep-1].label.replace(/^\d+\.\s*/,'');
+  const nextLabel = isLast  ? 'Complete ✓'  : STEPS[currentStep+1].label.replace(/^\d+\.\s*/,'') + ' →';
+  return `<div class="nav-footer">
+    <button class="nav-btn nav-prev" ${isFirst?'disabled':`onclick="goTo(${currentStep-1})"`}>${prevLabel}</button>
+    <span class="nav-center">${currentStep+1} of ${STEPS.length}</span>
+    <button class="nav-btn nav-next" ${isLast?'disabled':`onclick="goTo(${currentStep+1})"`}>${nextLabel}</button>
+  </div>`;
+}
+function render() {
+  document.getElementById('stepNav').innerHTML = STEPS
+    .map((s,i) => `<button class="step-btn ${i===currentStep?'active':''}" onclick="goTo(${i})">${s.label}</button>`)
+    .join('');
+  document.getElementById('mainContent').innerHTML = STEPS[currentStep].fn();
+  document.getElementById('progressBar').style.width = getProgress(currentStep) + '%';
+}
+
+
+// ── LESSON DATA ───────────────────────────────────────────
+const WARMUP = [
+  [`¿Cómo se dice "apellido" en inglés?`, `surname (or last name)`, ``],
+  [`¿Cómo se dice "malentendido"?`, `misunderstanding`, ``],
+  [`¿Cómo se dice "educado, cortés"?`, `polite`, `¡No es political!`],
+  [`¿Cómo se dice "charla casual"?`, `small talk`, ``],
+  [`¿Cómo se dice "interrumpir"?`, `interrupt`, ``],
+  [`¿Cómo se dice "contacto visual"?`, `eye contact`, ``],
+  [`¿Cómo se dice "costumbre"?`, `custom`, `¡No es costume!`],
+  [`¿Cómo se pregunta "¿Qué significa 'ASAP'?" en inglés?`, `What does "ASAP" mean?`, ``],
+];
+
+const PASSAGES = [
+  { name: `Chen Wei`, place: `Munich`, icon: `🇩🇪`,
+    text: `Chen Wei is from Shanghai. He is a software engineer at a German company in Munich. On his first day, he asked his team leader, "Do people eat lunch together here?" She said, "Yes, we usually eat together at twelve." Then Chen asked, "Can I call you Sabine?" "Of course," she answered. Many German offices are formal, but Chen's team uses first names.`,
+    qs: [
+      [`Q1. What time does Chen's team usually eat lunch?`, `They usually eat at twelve.`],
+      [`Q2. Chen asks, "Can I call you Sabine?" Give a different polite yes answer.`, `Yes, you can. (or Sure.)`],
+    ]},
+  { name: `Fatima Al-Sayed`, place: `Cairo`, icon: `🇪🇬`,
+    text: `Fatima Al-Sayed works in Finance in Cairo. Her team is in Toronto, so she has video meetings every Monday. Her Canadian colleagues are friendly and very direct. In one meeting, her manager said, "This report is a no-brainer." Fatima didn't know the word, so she asked, "Sorry, what does 'no-brainer' mean?" Her manager smiled and said, "It means very easy." Now Fatima always asks when she doesn't understand.`,
+    qs: [
+      [`Q1. When does Fatima have video meetings?`, `She has video meetings every Monday.`],
+      [`Q2. What does "no-brainer" mean?`, `It means very easy.`],
+    ]},
+  { name: `Camila Rojas`, place: `Bogotá`, icon: `🇨🇴`,
+    text: `Camila Rojas is a sales coordinator in Bogotá. She talks to clients in Sweden every week. Her Swedish clients are usually quiet in meetings, and they never interrupt. In Colombia, people sometimes talk at the same time. So Camila asked her client, "Is it OK to ask questions during the presentation?" He said, "Yes, it is, but we usually wait until the end." Now Camila waits too.`,
+    qs: [
+      [`Q1. Do Camila's Swedish clients interrupt in meetings?`, `No, they don't. They never interrupt.`],
+      [`Q2. Think and respond: In your company, do people interrupt in meetings? Answer with a short answer.`, `Yes, they do. / No, they don't. (Model: "No, they don't. They usually wait.")`],
+    ]},
+  { name: `Arjun Mehta`, place: `Pune`, icon: `🇮🇳`,
+    text: `Arjun Mehta is a project manager in Pune, India. He works with a client in Chicago, Mr. Parker. In Arjun's team, people sometimes say "yes" when they mean "maybe." Last month, this caused a big misunderstanding about a deadline. Now Arjun asks clear questions, like "Can you send the files on Friday?" and "Does your team need more time?" Mr. Parker always gives clear answers too.`,
+    qs: [
+      [`Q1. Where is Arjun's client?`, `He is in Chicago.`],
+      [`Q2. "Does your team need more time?" Mr. Parker's team needs more time. Write his short answer.`, `Yes, we do.`],
+    ]},
+  { name: `Freya Andersen`, place: `Copenhagen`, icon: `🇩🇰`,
+    text: `Freya Andersen is an HR assistant in Copenhagen. Her new colleague, Min-seo Kang, is from Seoul. In Korea, people usually use job titles with their manager. On her first day, Min-seo asked Freya, "What do I call our manager?" Freya said, "We use first names here. His name is Lars." Min-seo was surprised! Danish offices are usually very informal.`,
+    qs: [
+      [`Q1. Where is Min-seo from?`, `She is from Seoul, Korea.`],
+      [`Q2. Does Freya's office use first names? Write a short answer.`, `Yes, it does.`],
+    ]},
+  { name: `Tomasz Wójcik`, place: `Warsaw`, icon: `🇵🇱`,
+    text: `Tomasz Wójcik is an engineer from Warsaw. Last month, he visited his company's office in Dubai. Before the trip, he sent an email to his colleague Omar with two questions: "Do people shake hands at the first meeting?" and "What time does the workday start?" Omar wrote back, "Sometimes. Wait for the other person to offer a hand. The workday usually starts at eight." Tomasz was happy, because his questions showed respect.`,
+    qs: [
+      [`Q1. What time does the workday usually start in the Dubai office?`, `It usually starts at eight.`],
+      [`Q2. Write Tomasz's question about time.`, `What time does the workday start?`],
+    ]},
+  { name: `Nadia Benali`, place: `Paris`, icon: `🇫🇷`,
+    text: `Nadia Benali is a marketing assistant in Paris. Her family is from Casablanca, and she speaks Arabic, French and English. Every Tuesday, she has a call with a client in Tokyo, Mr. Sato. Mr. Sato speaks very quietly, and sometimes the connection is bad. Nadia never says "What?" She says, "Sorry, can you repeat that, please?" or "Could you speak more slowly, please?" Mr. Sato always answers, "Of course."`,
+    qs: [
+      [`Q1. How many languages does Nadia speak?`, `She speaks three languages: Arabic, French and English.`],
+      [`Q2. Nadia can't hear Mr. Sato. What polite question does she ask?`, `Sorry, can you repeat that, please?`],
+    ]},
+  { name: `Emma Fischer`, place: `Vienna`, icon: `🇦🇹`,
+    text: `Emma Fischer is an accountant from Vienna. She works with a team in São Paulo. In Brazil, people usually make small talk before a meeting. At first, Emma always started with the agenda. Her colleague Rafael said, "Emma, we like to talk first. Can we start with five minutes of small talk?" "Sure," said Emma. Now she asks, "How is your week?" and "Do you have plans for the weekend?"`,
+    qs: [
+      [`Q1. What do people in Brazil usually do before a meeting?`, `They usually make small talk.`],
+      [`Q2. Think and respond: Do you make small talk before meetings at your company?`, `Yes, I do. / No, I don't. (Model: "Yes, I do. We usually talk about the weekend.")`],
+    ]},
+];
+
+const GRAMMAR_REMINDERS = [
+  [`Where you work?`, `Where do you work?`],
+  [`Are you speak English?`, `Do you speak English?`],
+  [`Does he works here?`, `Does he work here?`],
+  [`What means "ASAP"?`, `What does "ASAP" mean?`],
+];
+
+// Writing Part A: auto-checked blanks
+const WRITE_A = [
+  { answers: [`are`], fb: `From is a place, so use be: Where are you from?` },
+  { answers: [`do`],  fb: `Speak is an action verb, so use do: Do you speak Spanish?` },
+  { answers: [`does`], fb: `Your workday = it, so use does: What time does your workday start?` },
+  { answers: [`are`], fb: `Free is an adjective, so use be: Are you free?` },
+  { answers: [`can`], fb: `A polite request for permission: Can I call you Lena?` },
+];
+const writeAState = { vals: {}, checked: false, attempts: 0 };
+const grammarInputs = { 1: '', 2: '' };
+let writeBText = '';
+
+const normalise = s => s.trim().toLowerCase().replace(/\s+/g,' ').replace(/[.,?!]+$/,'');
+
+
+// ── HELPERS ───────────────────────────────────────────────
+function secBadge(num, title, time) {
+  return `<div class="sec-badge">
+    <div class="sec-badge-num">${num}</div>
+    <div class="sec-badge-title">${title}</div>
+    <div class="sec-badge-time">${time}</div>
+  </div>
+  <hr class="gold-rule">`;
+}
+function tapRow(q, a, note) {
+  return `<div class="tap-row" onclick="this.querySelector('.tap-answer').classList.toggle('show')">
+    <div class="tap-row-top">
+      <div class="tap-q">${q}</div>
+      <div class="tap-hint-label">Tap to reveal</div>
+    </div>
+    <div class="tap-answer">${a}${note ? `<div class="tap-note">${note}</div>` : ''}</div>
+  </div>`;
+}
+function teacherBox(html) {
+  return `<div class="teacher-box"><div class="teacher-box-label">👩‍🏫 Teacher Note</div>${html}</div>`;
+}
+
+
+// ── SECTION RENDERERS ─────────────────────────────────────
+
+function renderWarmup() {
+  return `<div class="sc">
+    ${secBadge(1, 'Warm-up: Vocabulary Recall', '5 min')}
+    <div class="es-note">Tu profesor te va a hacer una pregunta. Responde en inglés. Toca la tarjeta para ver la respuesta.</div>
+    ${WARMUP.map(([q, a, n], i) => tapRow(`<span class="card-num">${i+1}</span>${q}`, a, n)).join('')}
+    ${teacherBox(`One card per student, round-robin. Cards 3 and 7 are the false-friend traps from Pre-Learning, so if a student says "political" or "costume", pause for a five-second fix and move on. On card 8, listen for "What means...?" and recast it straight away as "What does ___ mean?" Stronger students: ask them to use the word in a quick sentence.`)}
+    ${navFooter()}
+  </div>`;
+}
+
+function renderReading() {
+  return `<div class="sc">
+    ${secBadge(2, 'Reading: Questions Across Cultures', '15 min')}
+    <div class="es-note">Cada estudiante lee un texto en voz alta. Después, responde las dos preguntas. Responde con una oración completa cuando puedas.</div>
+    ${PASSAGES.map((p, i) => `
+      <div class="passage-card">
+        <div class="passage-head">
+          <span class="passage-num">${i+1}</span>
+          <span class="passage-title">${p.name} · ${p.place}</span>
+          <span class="passage-flag">${p.icon}</span>
+        </div>
+        <div class="passage-text">${p.text}</div>
+        <div class="passage-qs">
+          ${p.qs.map(([q, a]) => tapRow(q, a, '')).join('')}
+        </div>
+      </div>`).join('')}
+    ${teacherBox(`One passage per student. They read aloud and answer Q1, then you ask Q2. Keep pronunciation corrections light; this is a reading-fluency step. The language to listen for is in the Q2 answers. Short answers should echo the auxiliary ("Yes, it does", not "Yes, it is" for Passage 5). Written questions need the auxiliary ("What time does the workday start?", not "What time the workday starts?"). Passages 3 and 8 are think-and-respond, so expect personal answers and accept any correct short answer. Stronger students: ask a follow-up Wh- question ("Why does Camila wait?" / "What does Emma ask now?").`)}
+    ${navFooter()}
+  </div>`;
+}
+
+function renderGrammar() {
+  return `<div class="sc">
+    ${secBadge(3, 'Main Grammar: Questions and Responses', '15 min')}
+    <div class="es-note">Repasamos cómo hacer preguntas en inglés. Recuerda: en español solo cambias la entonación, pero en inglés necesitas un auxiliar.</div>
+
+    <div class="pattern-box">
+      <div class="pattern-box-head">Pattern · English | Español</div>
+      <div class="pattern-row"><div class="pattern-en"><strong>Are</strong> you from Japan? → Yes, I <strong>am</strong>. / No, I'm <strong>not</strong>.</div><div class="pattern-es">Con adjetivos, lugares y nombres: usa be.</div></div>
+      <div class="pattern-row"><div class="pattern-en"><strong>Do</strong> you use first names? → Yes, I <strong>do</strong>. / No, I <strong>don't</strong>.</div><div class="pattern-es">Con verbos de acción: usa do.</div></div>
+      <div class="pattern-row"><div class="pattern-en"><strong>Does</strong> she speak English? → Yes, she <strong>does</strong>. / No, she <strong>doesn't</strong>.</div><div class="pattern-es">He / she / it: does + verbo sin -s.</div></div>
+      <div class="pattern-row"><div class="pattern-en"><strong>Can</strong> I ask a question? → Yes, you <strong>can</strong>. / No, you <strong>can't</strong>.</div><div class="pattern-es">Can + verbo sin to.</div></div>
+      <div class="pattern-row"><div class="pattern-en">Where <strong>do</strong> you work? / What <strong>does</strong> "FYI" mean?</div><div class="pattern-es">Wh- + auxiliar + sujeto + verbo.</div></div>
+    </div>
+
+    <div class="info-box"><strong>The echo rule:</strong> the short answer repeats the auxiliary from the question. Do → do. Are → am. Can → can.</div>
+
+    <div class="tip-box">
+      <div class="tip-label">💬 Polite response phrases</div>
+      Sure. · Of course. · Sorry, can you repeat that, please? · Could you speak more slowly, please?
+    </div>
+
+    <div class="sub-heading">⚠️ Quick reminders</div>
+    ${GRAMMAR_REMINDERS.map(([w, r]) => tapRow(`<span class="wrong-txt">❌ ${w}</span>`, `✅ ${r}`, '')).join('')}
+
+    <div class="divider"></div>
+    <div class="sub-heading">✍️ Your turn</div>
+    <div class="es-note">Imagina que tienes un colega nuevo de otro país. Escribe 2 preguntas educadas para él o ella. Usa auxiliares diferentes (be / do / does / can).</div>
+    <div class="word-bank">
+      <div class="word-bank-label">Frame help</div>
+      <div class="word-bank-words">Are you...? · Do people...? · Does your manager...? · Can I...? · What time does...?</div>
+    </div>
+    <div class="plan-row"><span class="blank-num">1</span><input class="q-input" type="text" placeholder="Write your first question…" value="${grammarInputs[1]}" oninput="grammarInputs[1]=this.value"></div>
+    <div class="plan-row"><span class="blank-num">2</span><input class="q-input" type="text" placeholder="Write your second question…" value="${grammarInputs[2]}" oninput="grammarInputs[2]=this.value"></div>
+    ${tapRow(`Need a model? Tap to reveal ▾`, `Do people in your country use first names at work?<br>Can I call you by your first name?<br>What time does your workday start?`, '')}
+
+    ${teacherBox(`Re-explain with the pattern box in under five minutes. The grammar was already taught in Pre-Learning. Then give students about three minutes to write their two questions and have each student read one aloud. Check the auxiliary choice first (be vs do), then verb form after does/can. Get a second student to answer each question with a short answer, so the echo rule gets practised live. Stronger students: ask them to write one Wh- question with does.`)}
+    ${navFooter()}
+  </div>`;
+}
+
+function blankInput(i) {
+  const s = writeAState;
+  let cls = 'blank-input';
+  if (s.checked) cls += isBlankRight(i) ? ' correct' : ' wrong';
+  const locked = s.checked && isBlankRight(i);
+  return `<input class="${cls}" type="text" value="${s.vals[i] || ''}" oninput="writeAState.vals[${i}]=this.value" ${locked ? 'disabled' : ''} placeholder="(${i+1})">`;
+}
+function isBlankRight(i) {
+  return WRITE_A[i].answers.some(a => normalise(writeAState.vals[i] || '') === normalise(a));
+}
+function renderWriteA() {
+  const s = writeAState;
+  const score = WRITE_A.filter((_, i) => isBlankRight(i)).length;
+  const allRight = s.checked && score === WRITE_A.length;
+  return `
+    <div class="message-card">
+      <div class="message-head">💬 Team chat · New message to Lena</div>
+      <div class="message-body">
+        <p>Hi Lena! Welcome to the team. I'm Daniela from the Sales department. I have some questions for you.</p>
+        <p>Where ${blankInput(0)} you from?</p>
+        <p>${blankInput(1)} you speak Spanish?</p>
+        <p>What time ${blankInput(2)} your workday usually start?</p>
+        <p>${blankInput(3)} you free for coffee on Thursday?</p>
+        <p>Also, ${blankInput(4)} I call you Lena, or do you prefer your surname?</p>
+        <p>See you soon!</p>
+      </div>
+    </div>
+    <div style="text-align:right;margin-bottom:14px;">
+      ${!allRight ? `<button class="check-btn" onclick="${s.checked ? 'retryWriteA()' : 'checkWriteA()'}">${s.checked ? '↺ Retry wrong blanks' : 'Check'}</button>` : ''}
+    </div>
+    ${s.checked ? `
+      <div class="score-bar">
+        <span class="score-label">Score</span>
+        <div class="score-track"><div class="score-fill" style="width:${(score / WRITE_A.length) * 100}%"></div></div>
+        <span class="score-count">${score} / ${WRITE_A.length}</span>
+      </div>
+      ${WRITE_A.map((b, i) => `<div class="q-feedback ${isBlankRight(i) ? 'correct' : 'wrong'}" style="margin-bottom:6px;">${isBlankRight(i) ? '✅' : '❌'} (${i+1}) ${isBlankRight(i) ? b.fb : 'Try again. Look at the word after the blank: is it an adjective, a place, or an action verb?'}</div>`).join('')}
+      <p class="cq-sub" style="margin-top:8px;">Attempts: ${s.attempts}</p>` : ''}`;
+}
+function checkWriteA() {
+  writeAState.checked = true;
+  writeAState.attempts++;
+  rerenderWriteA();
+}
+function retryWriteA() {
+  WRITE_A.forEach((_, i) => { if (!isBlankRight(i)) writeAState.vals[i] = ''; });
+  writeAState.checked = false;
+  rerenderWriteA();
+}
+function rerenderWriteA() {
+  const wrap = document.getElementById('writeA-wrap');
+  if (wrap) wrap.innerHTML = renderWriteA();
+}
+
+function renderWriting() {
+  return `<div class="sc">
+    ${secBadge(4, 'Writing: A Message to a New Colleague', '20 min')}
+    <div class="es-note">Hoy escribes un mensaje para una colega nueva de otro país. Primero completas un mensaje modelo (Parte A). Después escribes tus propias preguntas (Parte B).</div>
+
+    <div class="part-heading">Part A · Complete the chat message</div>
+    <div class="es-note">Completa el mensaje con las palabras del banco. Una palabra sobra.</div>
+    <div class="word-bank">
+      <div class="word-bank-label">Word bank</div>
+      <div class="word-bank-words">are · do · does · are · can · is</div>
+    </div>
+    <div id="writeA-wrap">${renderWriteA()}</div>
+
+    <div class="part-heading">Part B · Your message</div>
+    <div class="es-note">Ahora tú. Un colega nuevo llega a tu equipo desde otro país. Escribe un mensaje corto con <strong>4 preguntas educadas</strong>. Usa una pregunta con cada tipo:</div>
+    <div class="examples-wrap">
+      <div class="example-item"><span class="example-en">1. A question with <strong>be</strong></span><span class="example-arrow">→</span><span class="example-es">Are you...? / Is it OK to...?</span></div>
+      <div class="example-item"><span class="example-en">2. A question with <strong>do / does</strong></span><span class="example-arrow">→</span><span class="example-es">Do people...? / Does your team...?</span></div>
+      <div class="example-item"><span class="example-en">3. A question with <strong>can</strong></span><span class="example-arrow">→</span><span class="example-es">Can I...? / Can you...?</span></div>
+      <div class="example-item"><span class="example-en">4. A <strong>Wh- question</strong></span><span class="example-arrow">→</span><span class="example-es">Where / What time / How / What does ___ mean?</span></div>
+    </div>
+    <div class="word-bank">
+      <div class="word-bank-label">Ideas bank</div>
+      <div class="word-bank-words">first names · surname · eye contact · small talk · lunch · meetings · on time · formal · informal · email or chat · your country · your workday</div>
+    </div>
+    <textarea class="writing-area" oninput="writeBText=this.value" placeholder="Hi ______! Welcome to the team. I'm ______ from ______.
+1. ______?
+2. ______?
+3. ______?
+4. ______?
+See you soon!">${writeBText}</textarea>
+    <div style="height:14px;"></div>
+    ${tapRow(`Model answer · Tap to reveal ▾`, `Hi Kofi! Welcome to the team. I'm Laura from Finance.<br>1. Is it OK to call you Kofi?<br>2. Do people in your country usually make small talk before meetings?<br>3. Can I send you a message on chat?<br>4. What time does your workday start?<br>See you soon!`, '')}
+
+    ${teacherBox(`Part A goes quickly; let the auto-check do the work and only discuss blanks where several students went wrong (usually 3 and 4). For Part B, give about 8 to 10 minutes, then use the rest of the time for live correction: each student reads their message, and you correct on screen. Correct in this order: (1) missing or wrong auxiliary, (2) verb form after does/can, (3) word order in the Wh- question. Leave small spelling slips unless they change meaning. For fast finishers: swap messages with a classmate and write a short answer to each question (Yes, I do. / No, I'm not.).`)}
+    ${navFooter()}
+  </div>`;
+}
+
+
+// ── STEPS: defined last, after all renderers above ────────
+STEPS = [
+  { label: "1. Warm-up",      fn: renderWarmup },
+  { label: "2. Reading",      fn: renderReading },
+  { label: "3. Main Grammar", fn: renderGrammar },
+  { label: "4. Writing",      fn: renderWriting },
+];
+
+// ↑↑↑  LESSON CONTENT END  ↑↑↑
+
+render(); // always last
+</script>
+
+
+<!-- PERMANENT SITE FOOTER — do not edit per lesson -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-credit">
+      Curriculum Developed by &nbsp;<strong>Girish Vijayan</strong>
+      &nbsp;&nbsp;|&nbsp;&nbsp;
+      <a href="mailto:girish@zenningmyway.com">girish@zenningmyway.com</a>
+    </div>
+    <div class="site-footer-legal">
+      © 2026 Girish Vijayan. All Rights Reserved.
+      &nbsp;&nbsp;·&nbsp;&nbsp;
+      All materials in this curriculum are protected by copyright.
+      &nbsp;&nbsp;·&nbsp;&nbsp;
+      Unauthorized reproduction, distribution, or adaptation is prohibited.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
